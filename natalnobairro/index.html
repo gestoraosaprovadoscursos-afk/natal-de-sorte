@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natal de Sorte nos Bairros — Unijorge e Os Aprovados</title>
+<meta name="description" content="Comprou na loja participante? Escaneie o QR Code, responda o quiz rápido e ganhe prêmio na hora!">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#071a3a;--green:#063d2a;--red:#d92323;--gold:#f5b301;--cream:#fff8ec;--ink:#123}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--navy);color:#fff;min-height:100vh}
+.hero{position:relative;min-height:100svh;background:url('../assets/natal-3d.jpg') center/cover no-repeat;display:flex;flex-direction:column;overflow:hidden}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,50,.55),rgba(4,20,50,.15) 35%,rgba(4,20,50,.72) 78%)}
+.logos{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;padding:18px 20px;gap:16px}
+.logos img{height:44px;width:auto;max-width:42vw;object-fit:contain;filter:drop-shadow(0 0 10px rgba(255,214,120,.95)) drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.hero-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px 22px 40px;max-width:760px;margin:0 auto;width:100%}
+.badge{background:var(--red);color:#fff;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem;padding:8px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+h1{font-size:clamp(2.4rem,9vw,4.6rem);line-height:1.02;margin:18px 0 8px;text-shadow:0 4px 24px rgba(0,0,0,.65)}
+h1 .gold{color:var(--gold)}
+.headline{font-size:clamp(1.05rem,4.4vw,1.45rem);font-weight:650;line-height:1.45;text-shadow:0 2px 14px rgba(0,0,0,.8);max-width:620px}
+.cta{margin-top:26px;background:linear-gradient(180deg,#ffcf3d,#f5a301);color:#3a2400;border:0;font-size:1.25rem;font-weight:900;padding:18px 38px;border-radius:999px;cursor:pointer;box-shadow:0 12px 30px rgba(245,163,1,.45);transition:transform .15s}
+.cta:hover{transform:scale(1.04)}
+section{padding:44px 20px;max-width:980px;margin:0 auto}
+h2{text-align:center;font-size:clamp(1.7rem,6vw,2.4rem);margin-bottom:8px}
+.sub{text-align:center;opacity:.9;margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--cream);color:var(--ink);border-radius:22px;padding:28px 22px;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.card .ico{font-size:2.2rem}
+.card h3{font-size:1.45rem;margin:10px 0 6px;color:#0a2a4d}
+.card p{color:#456;line-height:1.45}
+.card.gold{background:linear-gradient(160deg,#ffd23d,#f5a301)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;counter-reset:step}
+.step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:26px 22px}
+.step b{display:inline-flex;width:42px;height:42px;border-radius:50%;background:var(--red);align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:12px}
+.step h3{margin-bottom:6px;font-size:1.25rem}.step p{opacity:.92;line-height:1.5}
+.polo{background:linear-gradient(160deg,#0a4d33,#063d2a);border-radius:28px;padding:36px 26px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.polo ul{list-style:none;margin:18px 0;font-size:1.12rem;line-height:2}
+.polo-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:22px 0 6px;align-items:start}
+.polo-col{display:flex;flex-direction:column;align-items:center;gap:14px;background:#063d2a;color:#fff;border:2px solid rgba(255,210,61,.75);border-radius:22px;padding:24px 18px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.polo-col h3{font-size:1.45rem;color:#ffd23d;letter-spacing:.02em}
+.polo-col ul{list-style:none;margin:0;font-size:1.12rem;line-height:2;text-align:center}
+.polo-col .wa{margin:0;max-width:100%}
+@media(max-width:640px){.polo-cols{grid-template-columns:1fr}}
+.wa{display:inline-block;margin:6px;padding:15px 26px;border-radius:999px;background:#25d366;color:#06351a;font-weight:900;text-decoration:none;font-size:1.05rem;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.wa.alt{background:#fff;color:#0a2a4d}
+.rules{opacity:.92;line-height:1.7;font-size:.98rem}
+footer{text-align:center;padding:30px 20px 44px;opacity:.85;font-size:.92rem}
+footer .logos{justify-content:space-between;max-width:760px;margin:0 auto 14px;padding:0}
+.screen{display:none;min-height:100svh;padding:26px 20px 50px;background:radial-gradient(900px 500px at 50% -10%,#14532d,var(--navy) 65%)}
+.screen.on{display:block}
+.panel{max-width:560px;margin:0 auto;background:rgba(255,255,255,.97);color:var(--ink);border-radius:26px;padding:30px 26px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.panel h2{color:#0a2a4d}.panel .sub{color:#567}
+label{display:block;font-weight:750;margin:16px 0 6px;color:#0a2a4d}
+input,select{width:100%;padding:15px;border:2px solid #d7e0ea;border-radius:14px;font-size:1.05rem;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:3px solid rgba(245,179,1,.45);border-color:var(--gold)}
+.radio{display:flex;gap:10px;flex-wrap:wrap}.radio label{flex:1 1 30%;margin:0}
+.radio input{display:none}
+.radio span{display:block;text-align:center;padding:14px;border:2px solid #d7e0ea;border-radius:14px;font-weight:800;cursor:pointer}
+.radio input:checked+span{background:#0a4d33;color:#fff;border-color:#0a4d33}
+.big{width:100%;margin-top:26px;background:linear-gradient(180deg,#ffcf3d,#f5a301);color:#3a2400;border:0;font-size:1.2rem;font-weight:900;padding:18px;border-radius:999px;cursor:pointer}
+.err{display:none;background:#ffe3e3;color:#8b0000;padding:13px 16px;border-radius:14px;margin-top:16px;font-weight:700;line-height:1.45}
+.progress{height:10px;background:#e5ecf3;border-radius:999px;overflow:hidden;margin-bottom:22px}
+.progress i{display:block;height:100%;width:16%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .3s}
+.result{text-align:center}.result .emoji{font-size:4rem}
+.result p{font-size:1.18rem;line-height:1.6;color:#234;margin:14px 0}
+.nowrap{white-space:nowrap}
+@media(max-width:560px){.logos img{height:34px}}
+</style>
+</head>
+<body>
+
+<!-- ===== HOME ===== -->
+<div id="home">
+  <header class="hero">
+    <div class="logos">
+      <img src="../assets/logo-unijorge.png" alt="Unijorge">
+      <img src="../assets/logo-os-aprovados.png" alt="Os Aprovados">
+    </div>
+    <div class="hero-in">
+      <span class="badge">Unijorge e Os Aprovados</span>
+      <h1>Natal de <span class="gold">Sorte</span><br>nos Bairros</h1>
+      <p class="headline">Comprou na loja participante? Escaneie o QR Code, responda o quiz rápido e ganhe prêmio na hora! E ainda participe de um super sorteio para ganhar <span class="nowrap">R$ 250,00</span> no Pix!</p>
+      <button class="cta" onclick="startQuiz()">Começar o quiz 🎄</button>
+    </div>
+  </header>
+
+  <section>
+    <h2>Olha só o que te espera</h2>
+    <p class="sub">Todo mundo ganha prêmio!</p>
+    <div class="cards">
+      <div class="card"><div class="ico">🎁</div><h3>Prêmios na hora</h3><p>Respondeu o quiz, ganhou. Sem enrolação.</p></div>
+      <div class="card"><div class="ico">🎓</div><h3>Concorrendo a uma bolsa de estudos</h3><p>Ao participar, você também fica concorrendo a uma bolsa de estudos.</p></div>
+      <div class="card gold"><div class="ico">🏆</div><h3>Pix de <span class="nowrap">R$ 250</span></h3><p>Super Pix sorteado no final da campanha entre todos os participantes.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Como funciona</h2>
+    <p class="sub">Rapidinho, em 3 passos</p>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Escaneie aqui</h3><p>Comprou na loja participante? Aponte a câmera para o QR Code da campanha.</p></div>
+      <div class="step"><b>2</b><h3>Responda o quiz rápido</h3><p>São só 5 perguntinhas rápidas sobre você.</p></div>
+      <div class="step"><b>3</b><h3>Ganhe na hora</h3><p>Você ganha prêmios na hora e ainda concorre a um Pix de <span class="nowrap">R$ 250,00</span>.</p></div>
+    </div>
+    <p style="text-align:center;margin-top:30px"><button class="cta" onclick="startQuiz()">Quero participar 🎁</button></p>
+  </section>
+
+  <section>
+    <div class="polo">
+      <h2>Você sabia?</h2>
+      <p style="font-size:1.15rem;line-height:1.6">Aqui em Lauro de Freitas existe um polo da Unijorge e dos Os Aprovados. Aqui você encontra:</p>
+      <div class="polo-cols">
+        <div class="polo-col">
+          <h3>Unijorge</h3>
+          <ul>
+            <li>🎓 Graduação</li>
+            <li>🎓 Pós-Graduação</li>
+            <li>🎓 Cursos Tecnológicos</li>
+          </ul>
+          <a class="wa alt" href="https://wa.me/5571991626294" target="_blank" rel="noopener">Unijorge · (71) 99162-6294</a>
+        </div>
+        <div class="polo-col">
+          <h3>Os Aprovados</h3>
+          <ul>
+            <li>📚 Pré-ENEM</li>
+            <li>📚 Pré-IFBA</li>
+            <li>📚 Pré-UNEB</li>
+          </ul>
+          <a class="wa" href="https://wa.me/5571982631110" target="_blank" rel="noopener">Os Aprovados · (71) 98263-1110</a>
+        </div>
+      </div>
+      <p style="font-weight:800;font-size:1.15rem;margin-top:18px">Tudo em um só lugar!</p>
+      <p style="margin-top:8px">Saiba mais no nosso WhatsApp 👆</p>
+    </div>
+  </section>
+
+  <section class="rules">
+    <h2>Regrinhas rápidas</h2>
+    <p>• Todo mundo ganha prêmio ao responder o quiz.<br>
+    • Ao participar, você também fica concorrendo a uma bolsa de estudos.<br>
+    • O super Pix de <span class="nowrap">R$ 250,00</span> será sorteado no final da campanha entre todos os participantes.<br>
+    • É 1 chance por telefone durante toda a campanha.</p>
+  </section>
+
+  <footer>
+    <div class="logos">
+      <img src="../assets/logo-unijorge.png" alt="Unijorge">
+      <img src="../assets/logo-os-aprovados.png" alt="Os Aprovados">
+    </div>
+    Natal de Sorte nos Bairros · Unijorge e Os Aprovados · Lauro de Freitas/BA
+  </footer>
+</div>
+
+<!-- ===== QUIZ ===== -->
+<div id="quiz" class="screen">
+  <div class="panel">
+    <div class="progress"><i id="bar"></i></div>
+    <h2>Quiz rápido 🎄</h2>
+    <p class="sub">Responda as 5 perguntinhas e descubra seu prêmio</p>
+    <form id="form" novalidate>
+      <label for="nome">Nome completo</label>
+      <input id="nome" name="nome" autocomplete="name" required>
+      <label for="whats">Seu WhatsApp (com DDD)</label>
+      <input id="whats" name="whats" inputmode="tel" autocomplete="tel" placeholder="(71) 99999-9999" required>
+      <label for="idade">Qual sua idade?</label>
+      <input id="idade" name="idade" type="number" min="10" max="100" inputmode="numeric" required>
+      <label for="bairro">Qual seu bairro?</label>
+      <input id="bairro" name="bairro" required>
+      <label>Já faz alguma graduação?</label>
+      <div class="radio">
+        <label><input type="radio" name="graduacao" value="Sim"><span>Sim</span></label>
+        <label><input type="radio" name="graduacao" value="Não"><span>Não</span></label>
+      </div>
+      <label for="curso">Qual o curso dos seus sonhos na faculdade?</label>
+      <input id="curso" name="curso" required>
+      <label>Você já faz Pré-ENEM ou Pré-IFBA?</label>
+      <div class="radio">
+        <label><input type="radio" name="faz_pre" value="Pré-ENEM"><span>Pré-ENEM</span></label>
+        <label><input type="radio" name="faz_pre" value="Pré-IFBA"><span>Pré-IFBA</span></label>
+        <label><input type="radio" name="faz_pre" value="Não faço"><span>Não faço</span></label>
+      </div>
+      <label>Você ainda estuda? Qual sua série?</label>
+      <div class="radio">
+        <label><input type="radio" name="serie" value="Primeiro ano"><span>Primeiro ano</span></label>
+        <label><input type="radio" name="serie" value="Segundo ano"><span>Segundo ano</span></label>
+        <label><input type="radio" name="serie" value="Terceiro ano"><span>Terceiro ano</span></label>
+        <label><input type="radio" name="serie" value="Outro"><span>Outro</span></label>
+      </div>
+      <div class="err" id="err"></div>
+      <button class="big" type="submit">Enviar e ver meu prêmio 🎁</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== APRESENTAÇÃO DO POLO (antes do resultado) ===== -->
+<div id="polo" class="screen">
+  <div class="panel result">
+    <div class="emoji">🎓</div>
+    <h2>Você sabia?</h2>
+    <p>Aqui em Lauro de Freitas existe um polo da Unijorge e dos Os Aprovados. Aqui você encontra:</p>
+    <div class="polo-cols">
+      <div class="polo-col">
+        <h3>Unijorge</h3>
+        <ul>
+          <li>🎓 Graduação</li>
+          <li>🎓 Pós-Graduação</li>
+          <li>🎓 Cursos Tecnológicos</li>
+        </ul>
+        <a class="wa alt" href="https://wa.me/5571991626294" target="_blank" rel="noopener">Unijorge · (71) 99162-6294</a>
+      </div>
+      <div class="polo-col">
+        <h3>Os Aprovados</h3>
+        <ul>
+          <li>📚 Pré-ENEM</li>
+          <li>📚 Pré-IFBA</li>
+          <li>📚 Pré-UNEB</li>
+        </ul>
+        <a class="wa" href="https://wa.me/5571982631110" target="_blank" rel="noopener">Os Aprovados · (71) 98263-1110</a>
+      </div>
+    </div>
+    <p><strong>Tudo em um só lugar!</strong></p>
+    <p>Saiba mais no nosso WhatsApp 👆</p>
+    <button class="big" onclick="showResult()">Clique aqui e saiba se ganhou seu prêmio 🎁</button>
+  </div>
+</div>
+
+<!-- ===== RESULTADO ===== -->
+<div id="result" class="screen">
+  <div class="panel result">
+    <div class="emoji">🎉</div>
+    <h2 id="resultTitle">Obaaa!</h2>
+    <p>Você ganhou um <strong>super desconto no seu Pré-ENEM / Pré-IFBA</strong> e está concorrendo a uma <strong>bolsa de estudo na Unijorge</strong>!</p>
+    <p>E ainda está participando do super sorteio de <strong class="nowrap">R$ 250,00</strong> no Pix no final da campanha. Boa sorte! 🍀</p>
+    <a class="wa" href="https://wa.me/5571982631110?text=Oi!%20Ganhei%20um%20super%20desconto%20no%20Natal%20de%20Sorte%20e%20quero%20saber%20mais!" target="_blank" rel="noopener">Clique aqui e saiba mais</a><br>
+    <a class="wa alt" href="https://wa.me/5571991626294?text=Oi!%20Participei%20do%20Natal%20de%20Sorte%20e%20quero%20saber%20mais!" target="_blank" rel="noopener">Unijorge · (71) 99162-6294</a>
+  </div>
+</div>
+
+<!-- ===== JÁ PARTICIPOU ===== -->
+<div id="already" class="screen">
+  <div class="panel result">
+    <div class="emoji">🎄</div>
+    <h2>Você já participou!</h2>
+    <p>É 1 chance por telefone, e o seu prêmio já está garantido. Você continua concorrendo à bolsa de estudos e ao super Pix de <span class="nowrap">R$ 250,00</span> no final da campanha. Boa sorte! 🍀</p>
+    <a class="wa" href="https://wa.me/5571982631110" target="_blank" rel="noopener">Falar com Os Aprovados</a>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG — COLE AQUI a URL do seu Google Apps Script (Web App)
+   que grava os leads na planilha. Veja apps-script.gs / README.
+   Enquanto estiver com o placeholder, os leads ficam salvos
+   no aparelho (localStorage) e a página funciona normalmente.
+   ============================================================ */
+const CONFIG = {
+  LEADS_ENDPOINT: "COLE_AQUI_A_URL_DO_APPS_SCRIPT"
+};
+const KEY = "natalDeSorte_phones";
+const digits = s => (s||"").replace(/\D/g,"");
+function phones(){ try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]} }
+function show(id){
+  ["home","quiz","polo","result","already"].forEach(s=>{
+    const el=document.getElementById(s);
+    if(s==="home") el.style.display = (id==="home")?"block":"none";
+    else el.classList.toggle("on", s===id);
+  });
+  window.scrollTo(0,0);
+}
+function startQuiz(){
+  if(phones().length && localStorage.getItem("natalDeSorte_done")){ show("already"); return; }
+  show("quiz");
+}
+document.getElementById("form").addEventListener("input",()=>{
+  const f=document.getElementById("form");
+  const filled=[f.nome.value,f.whats.value,f.idade.value,f.bairro.value,f.curso.value].filter(v=>v.trim()).length
+    +f.querySelectorAll('input[type=radio]:checked').length;
+  document.getElementById("bar").style.width=Math.min(100,12+filled*11)+"%";
+});
+document.getElementById("form").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const f=e.target, err=document.getElementById("err");
+  const lead={
+    nome:f.nome.value.trim(),
+    whatsapp:digits(f.whats.value),
+    idade:f.idade.value.trim(),
+    bairro:f.bairro.value.trim(),
+    graduacao:(f.querySelector('input[name=graduacao]:checked')||{}).value||"",
+    curso:f.curso.value.trim(),
+    faz_pre:(f.querySelector('input[name=faz_pre]:checked')||{}).value||"",
+    serie:(f.querySelector('input[name=serie]:checked')||{}).value||"",
+    origem:"Natal de Sorte nos Bairros",
+    data:new Date().toISOString()
+  };
+  const fail=m=>{err.textContent=m;err.style.display="block";};
+  err.style.display="none";
+  if(lead.nome.split(" ").length<2) return fail("Escreve seu nome completo, por favor.");
+  if(lead.whatsapp.length<10||lead.whatsapp.length>13) return fail("Confere o WhatsApp com DDD, por favor.");
+  if(!lead.idade||+lead.idade<10||+lead.idade>100) return fail("Qual sua idade?");
+  if(!lead.bairro) return fail("Qual seu bairro?");
+  if(!lead.graduacao) return fail("Você já faz alguma graduação? Marca Sim ou Não.");
+  if(!lead.curso) return fail("Qual o curso dos seus sonhos na faculdade?");
+  if(!lead.faz_pre) return fail("Você já faz Pré-ENEM ou Pré-IFBA? Marca uma opção.");
+  if(!lead.serie) return fail("Você ainda estuda? Qual sua série? Marca uma opção.");
+  if(phones().includes(lead.whatsapp)){ show("already"); return; }
+  // 1 chance por telefone neste aparelho
+  localStorage.setItem(KEY, JSON.stringify([...phones(), lead.whatsapp]));
+  localStorage.setItem("natalDeSorte_done","1");
+  localStorage.setItem("natalDeSorte_nome", lead.nome.split(" ")[0]);
+  // Envia o lead (sem travar a experiência se falhar)
+  try{
+    if(CONFIG.LEADS_ENDPOINT && !CONFIG.LEADS_ENDPOINT.includes("COLE_AQUI")){
+      await fetch(CONFIG.LEADS_ENDPOINT,{method:"POST",mode:"no-cors",
+        headers:{"Content-Type":"text/plain"},body:JSON.stringify(lead)});
+    }else{
+      const q=JSON.parse(localStorage.getItem("natalDeSorte_leads")||"[]");
+      q.push(lead); localStorage.setItem("natalDeSorte_leads",JSON.stringify(q));
+      console.warn("CONFIG.LEADS_ENDPOINT não configurado — lead salvo só neste aparelho.");
+    }
+  }catch(ex){ console.warn("Falha ao enviar lead",ex); }
+  show("polo");
+});
+function showResult(){
+  const n=localStorage.getItem("natalDeSorte_nome");
+  if(n) document.getElementById("resultTitle").textContent="Obaaa, "+n+"!";
+  show("result");
+}
+</script>
+</body>
+</html>
