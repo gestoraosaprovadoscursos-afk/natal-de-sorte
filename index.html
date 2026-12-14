@@ -35,6 +35,11 @@ h2{text-align:center;font-size:clamp(1.7rem,6vw,2.4rem);margin-bottom:8px}
 .step h3{margin-bottom:6px;font-size:1.25rem}.step p{opacity:.92;line-height:1.5}
 .polo{background:linear-gradient(160deg,#0a4d33,#063d2a);border-radius:28px;padding:36px 26px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.4)}
 .polo ul{list-style:none;margin:18px 0;font-size:1.12rem;line-height:2}
+.polo-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:22px 0 6px;align-items:start}
+.polo-col{display:flex;flex-direction:column;align-items:center;gap:14px}
+.polo-col ul{list-style:none;margin:0;font-size:1.12rem;line-height:2;text-align:center}
+.polo-col .wa{margin:0;max-width:100%}
+@media(max-width:640px){.polo-cols{grid-template-columns:1fr}}
 .wa{display:inline-block;margin:6px;padding:15px 26px;border-radius:999px;background:#25d366;color:#06351a;font-weight:900;text-decoration:none;font-size:1.05rem;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .wa.alt{background:#fff;color:#0a2a4d}
 .rules{opacity:.92;line-height:1.7;font-size:.98rem}
@@ -103,18 +108,26 @@ input:focus,select:focus{outline:3px solid rgba(245,179,1,.45);border-color:var(
     <div class="polo">
       <h2>Você sabia?</h2>
       <p style="font-size:1.15rem;line-height:1.6">Aqui em Lauro de Freitas existe um polo da Unijorge e dos Os Aprovados. Aqui você encontra:</p>
-      <ul>
-        <li>🎓 Graduação</li>
-        <li>🎓 Pós-Graduação</li>
-        <li>🎓 Cursos Tecnológicos</li>
-        <li>📚 Pré-ENEM</li>
-        <li>📚 Pré-IFBA</li>
-        <li>📚 Pré-UNEB</li>
-      </ul>
-      <p style="font-weight:800;font-size:1.15rem">Tudo em um só lugar!</p>
-      <p style="margin:16px 0 8px">Saiba mais no nosso WhatsApp:</p>
-      <a class="wa" href="https://wa.me/5571982631110" target="_blank" rel="noopener">Os Aprovados · (71) 98263-1110</a>
-      <a class="wa alt" href="https://wa.me/5571991626294" target="_blank" rel="noopener">Unijorge · (71) 99162-6294</a>
+      <div class="polo-cols">
+        <div class="polo-col">
+          <ul>
+            <li>📚 Pré-ENEM</li>
+            <li>📚 Pré-IFBA</li>
+            <li>📚 Pré-UNEB</li>
+          </ul>
+          <a class="wa" href="https://wa.me/5571982631110" target="_blank" rel="noopener">Os Aprovados · (71) 98263-1110</a>
+        </div>
+        <div class="polo-col">
+          <ul>
+            <li>🎓 Graduação</li>
+            <li>🎓 Pós-Graduação</li>
+            <li>🎓 Cursos Tecnológicos</li>
+          </ul>
+          <a class="wa alt" href="https://wa.me/5571991626294" target="_blank" rel="noopener">Unijorge · (71) 99162-6294</a>
+        </div>
+      </div>
+      <p style="font-weight:800;font-size:1.15rem;margin-top:18px">Tudo em um só lugar!</p>
+      <p style="margin-top:8px">Saiba mais no nosso WhatsApp 👆</p>
     </div>
   </section>
 
@@ -169,10 +182,26 @@ input:focus,select:focus{outline:3px solid rgba(245,179,1,.45);border-color:var(
     <div class="emoji">🎓</div>
     <h2>Você sabia?</h2>
     <p>Aqui em Lauro de Freitas existe um polo da Unijorge e dos Os Aprovados. Aqui você encontra:</p>
-    <p>🎓 Graduação<br>🎓 Pós-Graduação<br>🎓 Cursos Tecnológicos<br>📚 Pré-ENEM<br>📚 Pré-IFBA<br>📚 Pré-UNEB</p>
+    <div class="polo-cols">
+      <div class="polo-col">
+        <ul>
+          <li>📚 Pré-ENEM</li>
+          <li>📚 Pré-IFBA</li>
+          <li>📚 Pré-UNEB</li>
+        </ul>
+        <a class="wa" href="https://wa.me/5571982631110" target="_blank" rel="noopener">Os Aprovados · (71) 98263-1110</a>
+      </div>
+      <div class="polo-col">
+        <ul>
+          <li>🎓 Graduação</li>
+          <li>🎓 Pós-Graduação</li>
+          <li>🎓 Cursos Tecnológicos</li>
+        </ul>
+        <a class="wa alt" href="https://wa.me/5571991626294" target="_blank" rel="noopener">Unijorge · (71) 99162-6294</a>
+      </div>
+    </div>
     <p><strong>Tudo em um só lugar!</strong></p>
-    <a class="wa" href="https://wa.me/5571982631110" target="_blank" rel="noopener">Os Aprovados · (71) 98263-1110</a>
-    <a class="wa alt" href="https://wa.me/5571991626294" target="_blank" rel="noopener">Unijorge · (71) 99162-6294</a>
+    <p>Saiba mais no nosso WhatsApp 👆</p>
     <button class="big" onclick="showResult()">Clique aqui e saiba se ganhou seu prêmio 🎁</button>
   </div>
 </div>
