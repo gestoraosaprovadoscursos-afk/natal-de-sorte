@@ -53,7 +53,7 @@ footer .logos{justify-content:space-between;max-width:760px;margin:0 auto 14px;p
 label{display:block;font-weight:750;margin:16px 0 6px;color:#0a2a4d}
 input,select{width:100%;padding:15px;border:2px solid #d7e0ea;border-radius:14px;font-size:1.05rem;background:#fff;color:var(--ink)}
 input:focus,select:focus{outline:3px solid rgba(245,179,1,.45);border-color:var(--gold)}
-.radio{display:flex;gap:10px}.radio label{flex:1;margin:0}
+.radio{display:flex;gap:10px;flex-wrap:wrap}.radio label{flex:1 1 30%;margin:0}
 .radio input{display:none}
 .radio span{display:block;text-align:center;padding:14px;border:2px solid #d7e0ea;border-radius:14px;font-weight:800;cursor:pointer}
 .radio input:checked+span{background:#0a4d33;color:#fff;border-color:#0a4d33}
@@ -173,6 +173,19 @@ input:focus,select:focus{outline:3px solid rgba(245,179,1,.45);border-color:var(
       </div>
       <label for="curso">Qual o curso dos seus sonhos na faculdade?</label>
       <input id="curso" name="curso" required>
+      <label>Você já faz Pré-ENEM ou Pré-IFBA?</label>
+      <div class="radio">
+        <label><input type="radio" name="faz_pre" value="Pré-ENEM"><span>Pré-ENEM</span></label>
+        <label><input type="radio" name="faz_pre" value="Pré-IFBA"><span>Pré-IFBA</span></label>
+        <label><input type="radio" name="faz_pre" value="Não faço"><span>Não faço</span></label>
+      </div>
+      <label>Você ainda estuda? Qual sua série?</label>
+      <div class="radio">
+        <label><input type="radio" name="serie" value="Primeiro ano"><span>Primeiro ano</span></label>
+        <label><input type="radio" name="serie" value="Segundo ano"><span>Segundo ano</span></label>
+        <label><input type="radio" name="serie" value="Terceiro ano"><span>Terceiro ano</span></label>
+        <label><input type="radio" name="serie" value="Outro"><span>Outro</span></label>
+      </div>
       <div class="err" id="err"></div>
       <button class="big" type="submit">Enviar e ver meu prêmio 🎁</button>
     </form>
@@ -260,8 +273,9 @@ function startQuiz(){
 }
 document.getElementById("form").addEventListener("input",()=>{
   const f=document.getElementById("form");
-  const filled=[f.nome.value,f.whats.value,f.idade.value,f.bairro.value,f.curso.value].filter(v=>v.trim()).length;
-  document.getElementById("bar").style.width=(16+filled*16)+"%";
+  const filled=[f.nome.value,f.whats.value,f.idade.value,f.bairro.value,f.curso.value].filter(v=>v.trim()).length
+    +f.querySelectorAll('input[type=radio]:checked').length;
+  document.getElementById("bar").style.width=Math.min(100,12+filled*11)+"%";
 });
 document.getElementById("form").addEventListener("submit", async e=>{
   e.preventDefault();
@@ -273,6 +287,8 @@ document.getElementById("form").addEventListener("submit", async e=>{
     bairro:f.bairro.value.trim(),
     graduacao:(f.querySelector('input[name=graduacao]:checked')||{}).value||"",
     curso:f.curso.value.trim(),
+    faz_pre:(f.querySelector('input[name=faz_pre]:checked')||{}).value||"",
+    serie:(f.querySelector('input[name=serie]:checked')||{}).value||"",
     origem:"Natal de Sorte nos Bairros",
     data:new Date().toISOString()
   };
@@ -284,6 +300,8 @@ document.getElementById("form").addEventListener("submit", async e=>{
   if(!lead.bairro) return fail("Qual seu bairro?");
   if(!lead.graduacao) return fail("Você já faz alguma graduação? Marca Sim ou Não.");
   if(!lead.curso) return fail("Qual o curso dos seus sonhos na faculdade?");
+  if(!lead.faz_pre) return fail("Você já faz Pré-ENEM ou Pré-IFBA? Marca uma opção.");
+  if(!lead.serie) return fail("Você ainda estuda? Qual sua série? Marca uma opção.");
   if(phones().includes(lead.whatsapp)){ show("already"); return; }
   // 1 chance por telefone neste aparelho
   localStorage.setItem(KEY, JSON.stringify([...phones(), lead.whatsapp]));
